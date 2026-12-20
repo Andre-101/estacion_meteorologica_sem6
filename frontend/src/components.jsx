@@ -13,9 +13,9 @@ import { Line } from 'react-chartjs-2'
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend)
 export const fmt = value => value == null ? '—' : Number(value).toLocaleString('es-CO', { maximumFractionDigits: 1, minimumFractionDigits: 1 })
-const datetime = new Intl.DateTimeFormat('es-CO', { dateStyle: 'short', timeStyle: 'medium', timeZone: 'America/Bogota' })
+const datetime = new Intl.DateTimeFormat('es-CO', { dateStyle: 'short', timeStyle: 'medium', hourCycle: 'h23', timeZone: 'America/Bogota' })
 export const fecha = value => value ? datetime.format(new Date(value)) : 'Sin lecturas'
-const shortDate = new Intl.DateTimeFormat('es-CO', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'America/Bogota' })
+const shortDate = new Intl.DateTimeFormat('es-CO', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'America/Bogota' })
 
 export function CurrentCards({ current, sensor }) {
   return <CRow xs={{ gutter: 3 }} className="mb-4">

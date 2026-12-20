@@ -1,0 +1,47 @@
+newman
+
+CSE6011 · SEM6 Pruebas sin JWT
+
+→ Última lectura pública
+  GET http://localhost:8000/api/lecturas/ultima?sensor_id=ESP32-001 [200 OK, 231B, 34ms]
+  ✓  HTTP 200
+
+→ Historial público
+  GET http://localhost:8000/api/lecturas?sensor_id=ESP32-001&page=1&page_size=10 [200 OK, 1.27kB, 10ms]
+  ✓  HTTP 200
+
+→ Promedios diarios públicos
+  GET http://localhost:8000/api/lecturas/promedios?sensor_id=ESP32-001 [200 OK, 457B, 6ms]
+  ✓  HTTP 200
+
+→ Periodo vacío
+  GET http://localhost:8000/api/lecturas?sensor_id=ESP32-001&fecha_inicio=2000-01-01&fecha_fin=2000-01-02 [200 OK, 171B, 6ms]
+  ✓  HTTP 200
+
+→ POST sin JWT: rechazar
+  POST http://localhost:8000/api/lecturas [401 Unauthorized, 197B, 3ms]
+  ✓  HTTP 401
+
+→ PUT sin JWT: rechazar
+  PUT http://localhost:8000/api/lecturas/1 [401 Unauthorized, 197B, 3ms]
+  ✓  HTTP 401
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │                6 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │                6 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                0 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │                6 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 163ms                                     │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 1.7kB (approx)                           │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 10ms [min: 3ms, max: 34ms, s.d.: 10ms] │
+└───────────────────────────────────────────────────────────────┘

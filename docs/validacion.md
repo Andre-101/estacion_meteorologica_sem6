@@ -27,10 +27,10 @@ Se verificó también una consulta SQL directa, con últimos diez registros y pr
 
 ## Frontend
 
-`npm run build`: compilación Vite exitosa. La verificación de interacción y capturas en navegador está pendiente de finalizar.
+`npm run build`: compilación Vite exitosa. Se verificaron en Chromium el renderizado de los tres gráficos, selección de dispositivo, rango vacío, paginación, error de red simulado y vista móvil de 390 px sin desbordamiento horizontal ni errores JavaScript. El resultado es reproducible con datos sintéticos enviados a MySQL real.
 
 ## Pendiente de evidencia final
 
 - Envío desde Wokwi a la API mediante JWT; la simulación no se ha ejecutado aquí.
-- Comparación en Postman y captura de la simulación; la colección ya está incluida.
-- Capturas finales y descripción de las contribuciones.
+- La colección Postman pasó 6/6 comprobaciones mediante Newman (ejecutor de colecciones Postman). Informe: `evidencias/newman.txt`. Captura del monitor serial Wokwi pendiente.
+- Solo falta incorporar la evidencia del envío desde Wokwi y confirmar contribuciones de los integrantes. Las evidencias del frontend ya se obtuvieron sobre el entorno de prueba.

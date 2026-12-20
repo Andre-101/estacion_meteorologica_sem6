@@ -22,9 +22,10 @@ nav a:hover, .brand:hover { color: white; text-decoration: underline; }
 .card-header { font-size: 1rem; color: #153447; font-weight: 650; padding: 16px 18px; background: #fff; border-bottom: 1px solid #e3eaee; }
 .filter-grid { display: grid; grid-template-columns: minmax(180px, 1.3fr) 1fr 1fr auto; align-items: end; gap: 14px; margin-bottom: 10px; }
 .filter-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.metric-card { min-height: 114px; padding: 5px 10px; color: #153447; border-left: 4px solid #7794a4; background: white; }
+.metric-card { height: 100%; min-height: 114px; padding: 5px 10px; color: #153447; border-left: 4px solid #7794a4; background: white; }
 .metric-card .card-body { padding: 13px 9px 18px !important; overflow-wrap: anywhere; }
 .metric-card .fs-4 { font-size: clamp(1.1rem, 2.1vw, 1.65rem) !important; }
+.metric-card.time .fs-4 { font-size: clamp(1.02rem, 1.4vw, 1.35rem) !important; }
 .metric-card.temp { border-left-color: #c75b25; }.metric-card.humidity { border-left-color: #087e9a; }
 .chart-area { height: 245px; }
 .loading { color: #526977; display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }

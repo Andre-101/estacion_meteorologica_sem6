@@ -1,0 +1,1 @@
+Interfaz real en Chromium: escritorio, filtro dispositivo, rango vacío, paginación, error simulado por interceptación HTTP, móvil 390 px; sin errores JS. Datos sintéticos por API MySQL.

@@ -68,11 +68,11 @@ export default function App() {
         <div className="status" aria-live="polite"><span className={'dot ' + (error ? 'offline' : loading ? 'pending' : 'online')}></span>{loading ? 'Actualizando…' : error ? 'Sin conexión / consulta inválida' : 'API conectada'}<small>{lastRefresh ? 'Última consulta: ' + fecha(lastRefresh) : 'Actualización cada 30 s'}</small></div></div>
       <CCard className="mb-4"><CCardBody>
         <div className="filter-grid">
-          <CFormSelect label="Dispositivo" value={sensor} onChange={changeSensor}>
+          <div><CFormSelect id="sensor" label="Dispositivo" value={sensor} onChange={changeSensor}>
             {(sensors.length ? sensors : [{ sensor_id: sensor, nombre: sensor }]).map(d => <option key={d.sensor_id} value={d.sensor_id}>{d.sensor_id} · {d.nombre}</option>)}
-          </CFormSelect>
-          <CFormInput type="date" label="Fecha inicial" value={dates.fecha_inicio} onChange={e => changeDate('fecha_inicio', e.target.value)} />
-          <CFormInput type="date" label="Fecha final" value={dates.fecha_fin} onChange={e => changeDate('fecha_fin', e.target.value)} />
+          </CFormSelect></div>
+          <div><CFormInput id="fecha-inicio" type="date" label="Fecha inicial" value={dates.fecha_inicio} onChange={e => changeDate('fecha_inicio', e.target.value)} /></div>
+          <div><CFormInput id="fecha-fin" type="date" label="Fecha final" value={dates.fecha_fin} onChange={e => changeDate('fecha_fin', e.target.value)} /></div>
           <div className="filter-actions"><CButton color="primary" onClick={refresh} disabled={loading || !!invalid}>{loading ? <CSpinner size="sm" /> : '↻'} Actualizar</CButton><CButton color="secondary" variant="outline" onClick={clear}>Limpiar</CButton></div>
         </div>
         <small className="text-body-secondary">El rango se aplica a gráficos y tabla. Las tarjetas muestran siempre la última medición del dispositivo.</small>
