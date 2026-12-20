@@ -27,6 +27,8 @@ El script crea 48 **lecturas de prueba sintéticas** por la API autenticada, ade
 
 ## 2. ESP32 / Wokwi
 
+**Proyecto Wokwi:** https://wokwi.com/projects/483962472810873857. El enlace contiene el circuito y el firmware; para ejecutarlo contra una instalación propia, configure una URL HTTPS temporal y la clave de su sensor en una copia de trabajo privada/no publicada. La URL del túnel de la demostración expirará y no es un despliegue permanente. Nunca guarde una clave funcional en el proyecto público.
+
 Firmware, diagrama y librerías en `wokwi/`. ESP32 DevKit + DHT22: VCC 3,3 V, GND, DATA GPIO15. Si se usa DHT22 sin módulo, agregue una resistencia pull-up de 4,7–10 kΩ de DATA a VCC.
 
 **Wokwi gratuito (ruta HTTPS validada el 20/12/2026)**: con Docker Compose activo, abra otra terminal PowerShell:
@@ -64,6 +66,8 @@ Las consultas de lectura no envían JWT ni apikey. Solo exponen lecturas e ident
 Rango de fechas opcional YYYY-MM-DD, inclusivo en ambos extremos, día de Colombia (UTC-5). El historial devuelve `{items,total,page,page_size}`; page empieza en 1, page_size 1–500 (10 predeterminado), orden asc o desc (desc por defecto). Promedios con día, temperatura, humedad y cantidad. MySQL almacena UTC y las interfaces presentan hora COT. Los gráficos consultan todas las páginas del periodo en orden cronológico; la tabla muestra una página de 10 registros. Las tarjetas se mantienen en la última medición sin filtrar por fechas.
 
 ## 4. Evidencias rápidas
+
+La [validación de entrega y resultados](docs/validacion_sem6.md) resume las pruebas de API, Newman, React y Wokwi realizadas el 20 de diciembre de 2026. Las capturas se incluyen en el informe de entrega.
 
 1. Importe `docs/SEM6.postman_collection.json` en Postman. Ejecute las tres lecturas GET sin JWT y las escrituras sin JWT (deben responder 401). Compare con el dashboard.
 2. Capture el dashboard tras cargar lecturas: tarjetas, gráficos y tabla; capture los filtros ESP32-002 y un periodo sin registros.
