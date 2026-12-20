@@ -1,0 +1,8 @@
+.env
+**/.env
+**/secrets.h
+**/node_modules/
+**/dist/
+**/__pycache__/
+**/.venv/
+evidencias/

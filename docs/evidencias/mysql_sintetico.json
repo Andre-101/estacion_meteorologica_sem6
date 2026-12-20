@@ -1,0 +1,121 @@
+{
+  "version": {
+    "mysql_version": "8.4.11"
+  },
+  "ultimas": [
+    {
+      "id": 49,
+      "sensor_id": "ESP32-001",
+      "fecha": "2026-12-20 19:02:41.154778",
+      "temperatura": 26.8,
+      "humedad": 63.5
+    },
+    {
+      "id": 37,
+      "sensor_id": "ESP32-002",
+      "fecha": "2026-12-20 17:02:40.704853",
+      "temperatura": 26.0,
+      "humedad": 72.0
+    },
+    {
+      "id": 1,
+      "sensor_id": "ESP32-001",
+      "fecha": "2026-12-20 17:02:40.704853",
+      "temperatura": 25.0,
+      "humedad": 72.0
+    },
+    {
+      "id": 38,
+      "sensor_id": "ESP32-002",
+      "fecha": "2026-12-20 15:02:40.704853",
+      "temperatura": 26.6,
+      "humedad": 71.9
+    },
+    {
+      "id": 2,
+      "sensor_id": "ESP32-001",
+      "fecha": "2026-12-20 15:02:40.704853",
+      "temperatura": 25.6,
+      "humedad": 71.9
+    },
+    {
+      "id": 39,
+      "sensor_id": "ESP32-002",
+      "fecha": "2026-12-20 13:02:40.704853",
+      "temperatura": 27.2,
+      "humedad": 71.5
+    },
+    {
+      "id": 3,
+      "sensor_id": "ESP32-001",
+      "fecha": "2026-12-20 13:02:40.704853",
+      "temperatura": 26.2,
+      "humedad": 71.5
+    },
+    {
+      "id": 40,
+      "sensor_id": "ESP32-002",
+      "fecha": "2026-12-20 11:02:40.704853",
+      "temperatura": 27.7,
+      "humedad": 70.9
+    },
+    {
+      "id": 4,
+      "sensor_id": "ESP32-001",
+      "fecha": "2026-12-20 11:02:40.704853",
+      "temperatura": 26.7,
+      "humedad": 70.9
+    },
+    {
+      "id": 41,
+      "sensor_id": "ESP32-002",
+      "fecha": "2026-12-20 09:02:40.704853",
+      "temperatura": 28.2,
+      "humedad": 70.1
+    }
+  ],
+  "promedios": [
+    {
+      "sensor_id": "ESP32-001",
+      "dia": "2026-12-17",
+      "cantidad": 5,
+      "temperatura": 25.9,
+      "humedad": 69.17999999999999
+    },
+    {
+      "sensor_id": "ESP32-001",
+      "dia": "2026-12-18",
+      "cantidad": 12,
+      "temperatura": 22.7,
+      "humedad": 58.55000000000001
+    },
+    {
+      "sensor_id": "ESP32-001",
+      "dia": "2026-12-19",
+      "cantidad": 12,
+      "temperatura": 26.38333333333333,
+      "humedad": 59.275
+    },
+    {
+      "sensor_id": "ESP32-002",
+      "dia": "2026-12-19",
+      "cantidad": 5,
+      "temperatura": 28.8,
+      "humedad": 63.6
+    },
+    {
+      "sensor_id": "ESP32-001",
+      "dia": "2026-12-20",
+      "cantidad": 8,
+      "temperatura": 26.6,
+      "humedad": 69.6125
+    },
+    {
+      "sensor_id": "ESP32-002",
+      "dia": "2026-12-20",
+      "cantidad": 7,
+      "temperatura": 27.571428571428573,
+      "humedad": 70.48571428571428
+    }
+  ]
+}

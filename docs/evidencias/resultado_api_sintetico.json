@@ -1,0 +1,272 @@
+[
+  {
+    "prueba": "Autenticacion ESP32-001",
+    "estado": "PASS",
+    "detalle": 200
+  },
+  {
+    "prueba": "Autenticacion ESP32-002",
+    "estado": "PASS",
+    "detalle": 200
+  },
+  {
+    "prueba": "POST sin JWT rechazado",
+    "estado": "PASS",
+    "detalle": 401
+  },
+  {
+    "prueba": "JWT de otro dispositivo rechazado",
+    "estado": "PASS",
+    "detalle": 403
+  },
+  {
+    "prueba": "POST con JWT crea lectura",
+    "estado": "PASS",
+    "detalle": {
+      "id": 49,
+      "sensor_id": "ESP32-001",
+      "fecha": "2026-12-20T19:02:41.154778Z",
+      "temperatura": 26.7,
+      "humedad": 63.4
+    }
+  },
+  {
+    "prueba": "PUT sin JWT rechazado",
+    "estado": "PASS",
+    "detalle": 401
+  },
+  {
+    "prueba": "PUT con JWT permitido",
+    "estado": "PASS",
+    "detalle": {
+      "id": 49,
+      "sensor_id": "ESP32-001",
+      "fecha": "2026-12-20T19:02:41.154778Z",
+      "temperatura": 26.8,
+      "humedad": 63.5
+    }
+  },
+  {
+    "prueba": "GET ultima sin JWT visible y coherente",
+    "estado": "PASS",
+    "detalle": {
+      "id": 49,
+      "sensor_id": "ESP32-001",
+      "fecha": "2026-12-20T19:02:41.154778Z",
+      "temperatura": 26.8,
+      "humedad": 63.5
+    }
+  },
+  {
+    "prueba": "GET historial sin JWT, filtros y paginacion",
+    "estado": "PASS",
+    "detalle": {
+      "items": [
+        {
+          "id": 49,
+          "sensor_id": "ESP32-001",
+          "fecha": "2026-12-20T19:02:41.154778+00:00",
+          "temperatura": 26.8,
+          "humedad": 63.5
+        },
+        {
+          "id": 1,
+          "sensor_id": "ESP32-001",
+          "fecha": "2026-12-20T17:02:40.704853+00:00",
+          "temperatura": 25.0,
+          "humedad": 72.0
+        },
+        {
+          "id": 2,
+          "sensor_id": "ESP32-001",
+          "fecha": "2026-12-20T15:02:40.704853+00:00",
+          "temperatura": 25.6,
+          "humedad": 71.9
+        },
+        {
+          "id": 3,
+          "sensor_id": "ESP32-001",
+          "fecha": "2026-12-20T13:02:40.704853+00:00",
+          "temperatura": 26.2,
+          "humedad": 71.5
+        },
+        {
+          "id": 4,
+          "sensor_id": "ESP32-001",
+          "fecha": "2026-12-20T11:02:40.704853+00:00",
+          "temperatura": 26.7,
+          "humedad": 70.9
+        },
+        {
+          "id": 5,
+          "sensor_id": "ESP32-001",
+          "fecha": "2026-12-20T09:02:40.704853+00:00",
+          "temperatura": 27.2,
+          "humedad": 70.1
+        },
+        {
+          "id": 6,
+          "sensor_id": "ESP32-001",
+          "fecha": "2026-12-20T07:02:40.704853+00:00",
+          "temperatura": 27.5,
+          "humedad": 69.1
+        },
+        {
+          "id": 7,
+          "sensor_id": "ESP32-001",
+          "fecha": "2026-12-20T05:02:40.704853+00:00",
+          "temperatura": 27.8,
+          "humedad": 67.9
+        },
+        {
+          "id": 8,
+          "sensor_id": "ESP32-001",
+          "fecha": "2026-12-20T03:02:40.704853+00:00",
+          "temperatura": 28.0,
+          "humedad": 66.5
+        },
+        {
+          "id": 9,
+          "sensor_id": "ESP32-001",
+          "fecha": "2026-12-20T01:02:40.704853+00:00",
+          "temperatura": 28.0,
+          "humedad": 65.1
+        }
+      ],
+      "total": 37,
+      "page": 1,
+      "page_size": 10
+    }
+  },
+  {
+    "prueba": "Segunda pagina sin IDs repetidos",
+    "estado": "PASS",
+    "detalle": null
+  },
+  {
+    "prueba": "GET promedios diarios sin JWT",
+    "estado": "PASS",
+    "detalle": [
+      {
+        "dia": "2026-12-17",
+        "temperatura": 25.9,
+        "humedad": 69.17999999999999,
+        "cantidad": 5
+      },
+      {
+        "dia": "2026-12-18",
+        "temperatura": 22.7,
+        "humedad": 58.55000000000001,
+        "cantidad": 12
+      },
+      {
+        "dia": "2026-12-19",
+        "temperatura": 26.38333333333333,
+        "humedad": 59.275,
+        "cantidad": 12
+      },
+      {
+        "dia": "2026-12-20",
+        "temperatura": 26.6,
+        "humedad": 69.6125,
+        "cantidad": 8
+      }
+    ]
+  },
+  {
+    "prueba": "Filtro de dispositivo",
+    "estado": "PASS",
+    "detalle": {
+      "items": [
+        {
+          "id": 37,
+          "sensor_id": "ESP32-002",
+          "fecha": "2026-12-20T17:02:40.704853+00:00",
+          "temperatura": 26.0,
+          "humedad": 72.0
+        },
+        {
+          "id": 38,
+          "sensor_id": "ESP32-002",
+          "fecha": "2026-12-20T15:02:40.704853+00:00",
+          "temperatura": 26.6,
+          "humedad": 71.9
+        },
+        {
+          "id": 39,
+          "sensor_id": "ESP32-002",
+          "fecha": "2026-12-20T13:02:40.704853+00:00",
+          "temperatura": 27.2,
+          "humedad": 71.5
+        },
+        {
+          "id": 40,
+          "sensor_id": "ESP32-002",
+          "fecha": "2026-12-20T11:02:40.704853+00:00",
+          "temperatura": 27.7,
+          "humedad": 70.9
+        },
+        {
+          "id": 41,
+          "sensor_id": "ESP32-002",
+          "fecha": "2026-12-20T09:02:40.704853+00:00",
+          "temperatura": 28.2,
+          "humedad": 70.1
+        },
+        {
+          "id": 42,
+          "sensor_id": "ESP32-002",
+          "fecha": "2026-12-20T07:02:40.704853+00:00",
+          "temperatura": 28.5,
+          "humedad": 69.1
+        },
+        {
+          "id": 43,
+          "sensor_id": "ESP32-002",
+          "fecha": "2026-12-20T05:02:40.704853+00:00",
+          "temperatura": 28.8,
+          "humedad": 67.9
+        },
+        {
+          "id": 44,
+          "sensor_id": "ESP32-002",
+          "fecha": "2026-12-20T03:02:40.704853+00:00",
+          "temperatura": 29.0,
+          "humedad": 66.5
+        },
+        {
+          "id": 45,
+          "sensor_id": "ESP32-002",
+          "fecha": "2026-12-20T01:02:40.704853+00:00",
+          "temperatura": 29.0,
+          "humedad": 65.1
+        },
+        {
+          "id": 46,
+          "sensor_id": "ESP32-002",
+          "fecha": "2026-12-19T23:02:40.704853+00:00",
+          "temperatura": 28.9,
+          "humedad": 63.6
+        }
+      ],
+      "total": 12,
+      "page": 1,
+      "page_size": 10
+    }
+  },
+  {
+    "prueba": "Periodo sin mediciones",
+    "estado": "PASS",
+    "detalle": {
+      "items": [],
+      "total": 0,
+      "page": 1,
+      "page_size": 10
+    }
+  },
+  {
+    "prueba": "Rango invertido rechazado",
+    "estado": "PASS",
+    "detalle": 422
+  }
+]
