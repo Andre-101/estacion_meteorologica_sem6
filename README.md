@@ -45,6 +45,8 @@ Copie la URL HTTPS temporal `https://....trycloudflare.com` que imprime la termi
 
 Cada 10 segundos se toma una lectura. El dispositivo obtiene un JWT de 3600 s, lo renueva antes de caducar y agrega Authorization a cada POST. El backend asigna la fecha UTC cuando el firmware no suministra una fecha. Las tarjetas del dashboard se actualizan cada 30 segundos o al pulsar Actualizar.
 
+**Si Wokwi gratuito falla con TLS -29312 / EOF:** utilice el [puente serial local](docs/wokwi_relay.md). Los valores salen del DHT22 simulado y se copian al puente, que se autentica con JWT y los registra en la API local. Es una alternativa manual documentada; no es conexión autónoma de red.
+
 ## 3. Contrato de la API
 
 Las consultas de lectura no envían JWT ni apikey. Solo exponen lecturas e identificadores descriptivos.
