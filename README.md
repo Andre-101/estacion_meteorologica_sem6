@@ -29,15 +29,15 @@ El script crea 48 **lecturas de prueba sintéticas** por la API autenticada, ade
 
 Firmware, diagrama y librerías en `wokwi/`. ESP32 DevKit + DHT22: VCC 3,3 V, GND, DATA GPIO15. Si se usa DHT22 sin módulo, agregue una resistencia pull-up de 4,7–10 kΩ de DATA a VCC.
 
-**Wokwi gratuito (opción recomendada si no tiene ESP32 físico)**: instale [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) y abra otra terminal, con el backend ya iniciado:
+**Wokwi gratuito (ruta HTTPS validada el 20/12/2026)**: con Docker Compose activo, abra otra terminal PowerShell:
 
 ```powershell
-winget install --id Cloudflare.cloudflared -e
-# En una terminal nueva después de la instalación:
-cloudflared tunnel --url http://127.0.0.1:8000
+ssh -o ServerAliveInterval=30 -o ExitOnForwardFailure=yes -R 80:127.0.0.1:8000 nokey@localhost.run
 ```
 
-Copie la URL HTTPS temporal `https://....trycloudflare.com` que imprime la terminal (no incluya barra final) a `API_URL` en su `secrets.h` local. Compruebe que `https://....trycloudflare.com/` responde en el navegador antes de simular. Copie `sketch.ino`, `diagram.json`, `libraries.txt`, `certs.h` y `secrets.h` al proyecto Wokwi **sin compartirlo públicamente**. El ESP32 sincroniza NTP y verifica el certificado TLS con las CA públicas; nunca se desactiva la verificación. La URL cambia cada vez que inicia el túnel. Mantenga la terminal abierta únicamente durante la prueba, después ciérrela con Ctrl+C. Toda persona que conozca la URL puede acceder a las lecturas públicas, pero las escrituras requieren el JWT. Use únicamente datos académicos y claves de prueba; no publique URL ni credenciales. Quick Tunnels son temporales y no ofrecen SLA. Consulte la [documentación oficial](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/).
+Compruebe la huella SSH oficial antes de aceptar la primera conexión: [localhost.run / Security](https://localhost.run/docs/security). Copie la URL HTTPS temporal `https://....app.lhr.life` que imprime la terminal (sin barra final) a `API_URL` en su `secrets.h` local. Compruebe que la URL raíz responde antes de simular. Copie `sketch.ino`, `diagram.json`, `libraries.txt`, `certs.h` y `secrets.h` al proyecto Wokwi **sin compartirlo públicamente**. El ESP32 sincroniza NTP y verifica el certificado TLS con las CA públicas, incluyendo Amazon Root CA 1 y Starfield Services Root CA G2. No desactive la verificación TLS.
+
+Inicie la simulación y observe el GET 200, autenticación POST 200 y lecturas POST 201. Cambie los valores del DHT22 si desea observar cambios. Mantenga la terminal abierta solo durante la prueba; cierre el túnel después. La URL rota y el plan gratuito puede limitar el tráfico. Toda persona que conozca la URL puede consultar las lecturas públicas; las escrituras requieren JWT. Use solo datos académicos y claves de prueba. Consulte la [documentación oficial](https://localhost.run/docs/).
 
 **Wokwi Private IoT Gateway**: copie los archivos a un proyecto ESP32 en el navegador, incluyendo `certs.h` y `secrets.h` generado localmente; mantenga el proyecto privado. Active el gateway privado y use `http://host.wokwi.internal:8000`. La opción está disponible en planes de pago de Wokwi: [documentación](https://docs.wokwi.com/guides/esp32-wifi#the-private-gateway). No publique los secretos. Inicie la simulación, cambie temperatura/humedad y observe los POST HTTP 201 y el ID devuelto.
 
@@ -45,7 +45,7 @@ Copie la URL HTTPS temporal `https://....trycloudflare.com` que imprime la termi
 
 Cada 10 segundos se toma una lectura. El dispositivo obtiene un JWT de 3600 s, lo renueva antes de caducar y agrega Authorization a cada POST. El backend asigna la fecha UTC cuando el firmware no suministra una fecha. Las tarjetas del dashboard se actualizan cada 30 segundos o al pulsar Actualizar.
 
-**Si Wokwi gratuito falla con TLS -29312 / EOF:** primero use el firmware HTTPS v2 de `wokwi/sketch.ino` y `certs.h` actualizado. Esta revisión aplica los ajustes exitosos de SEM4: conexión HTTP 35 s, handshake TLS 60 s, CA verificables, tarea FreeRTOS de 16 KiB y diagnóstico DNS/HTTPS. Si el GET del túnel falla, el firmware prueba un GET público de control a Google sin credenciales. Si persiste el fallo, utilice el [puente serial local](docs/wokwi_relay.md). Los valores salen del DHT22 simulado y se copian al puente, que se autentica con JWT y los registra en la API local. Es una alternativa manual documentada; no es conexión autónoma de red.
+**Diagnóstico de TLS:** en la prueba, Cloudflare Quick Tunnel y www.cloudflare.com fallaron desde Wokwi con TLS -29312 / EOF, mientras Google respondió 204. Cambiar QUIC por HTTP/2 en cloudflared no resolvió esa conexión del cliente. localhost.run inicialmente falló con X.509 -9984; se añadieron las CA Amazon Root CA 1 y Starfield G2 al conjunto de confianza. Después se verificó HTTP 200 y HTTP 201 con persistencia MySQL (identificadores 50–59) y visualización React (registro 59). No se confirmó la causa interna del fallo de Cloudflare. Si el servicio temporal limita las solicitudes, detenga la simulación y conserve los registros locales. Como alternativa manual no equivalente a la conexión directa, existe el [puente serial local](docs/wokwi_relay.md).
 
 ## 3. Contrato de la API
 
